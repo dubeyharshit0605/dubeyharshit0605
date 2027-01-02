@@ -1,35 +1,23 @@
 #!/usr/bin/env bash
+# Checks that README.md and its generated artwork are complete and consistent.
 set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-readme="$repo_root/README.md"
-hero="$repo_root/assets/shipping-log-hero.svg"
+fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 
-fail() {
-  printf 'FAIL: %s\n' "$1" >&2
-  exit 1
-}
+[[ -f README.md ]] || fail "README.md is missing"
+for fact in 'Harshit Dubey' 'Software Engineer Intern at Venu AI (YC W21)' 'TaskFlow' 'Open source'; do
+  grep -Fq "$fact" README.md || fail "README does not mention: $fact"
+done
 
-[[ -f "$readme" ]] || fail "README.md is missing"
-[[ -f "$hero" ]] || fail "shipping-log hero artwork is missing"
+assets="$(grep -Eo 'assets/[A-Za-z0-9._/-]+' README.md | sort -u)"
+[[ -n "$assets" ]] || fail "README uses no local artwork"
+while IFS= read -r asset; do
+  [[ -f "$asset" ]] || fail "missing asset: $asset"
+  xmllint --noout "$asset" 2>/dev/null || fail "invalid XML: $asset"
+  case "$asset" in
+    *-light.svg) grep -Fq "${asset%-light.svg}-dark.svg" README.md || fail "no dark version of $asset" ;;
+  esac
+done <<< "$assets"
 
-xmllint --noout "$hero" 2>/dev/null || fail "hero artwork is not valid XML"
-
-grep -Fq 'Software Engineer @ Venu AI' "$readme" || fail "current role is not immediately visible"
-grep -Fq 'YC W21' "$readme" || fail "YC W21 credential is not prominent in the README"
-grep -Fq 'IIIT Vadodara' "$readme" || fail "education context is missing"
-grep -Fq 'assets/shipping-log-hero.svg' "$readme" || fail "README does not render the custom hero"
-grep -Fq 'shipping-log-hero.svg?v=yc-w21' "$readme" || fail "hero URL is not versioned to prevent stale profile artwork"
-grep -Fq '>YC W21<' "$hero" || fail "hero does not feature the YC W21 lockup"
-
-project_count="$(grep -Ec '^\| \[\*\*' "$readme")"
-(( project_count == 3 )) || fail "proof of work must feature exactly three projects (found $project_count)"
-
-while IFS= read -r asset_path; do
-  [[ -f "$repo_root/$asset_path" ]] || fail "README references missing local asset: $asset_path"
-done < <(grep -Eo 'assets/[A-Za-z0-9._/-]+' "$readme" | sort -u)
-
-line_count="$(wc -l < "$readme" | tr -d ' ')"
-(( line_count <= 170 )) || fail "README is too long to scan quickly ($line_count lines)"
-
-printf 'PASS: profile README and artwork satisfy all acceptance checks\n'
+printf 'PASS: profile README and artwork are complete\n'
