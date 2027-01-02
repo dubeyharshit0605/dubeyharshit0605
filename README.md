@@ -1,7 +1,7 @@
-<a href="https://harshit-dubey-swe.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img alt="Harshit Dubey. Software Engineer Intern at Venu AI (YC W21). I build backend systems and AI products: the APIs, the queues and caches behind them, and the checks on model output. Open to SDE and AI engineering roles." src="./assets/hero-light.svg" width="100%"></picture></a>
+<a href="https://dubeyharshit0605.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img alt="Harshit Dubey. Software Engineer Intern at Venu AI (YC W21). I build backend systems and AI products: the APIs, the queues and caches behind them, and the checks on model output. Open to SDE and AI engineering roles." src="./assets/hero-light.svg" width="100%"></picture></a>
 
 <p align="center">
-  <a href="https://harshit-dubey-swe.vercel.app"><b>Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://dubeyharshit0605.github.io/"><b>Portfolio</b></a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/dubeyharshit0605/">LinkedIn</a> &nbsp;·&nbsp;
   <a href="mailto:dubeyharshit0605@gmail.com">dubeyharshit0605@gmail.com</a> &nbsp;·&nbsp;
   <a href="https://github.com/search?q=is%3Apr+author%3Adubeyharshit0605&type=pullrequests">Pull requests</a>
